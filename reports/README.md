@@ -1,6 +1,6 @@
 # PHP Framework Comparison Results
 
-Generated: 2025-11-30 16:08:50
+Generated: 2026-01-22 07:40:57
 
 ## Code Metrics (phploc)
 
@@ -51,11 +51,28 @@ Generated: 2025-11-30 16:08:50
 | Framework | Version | PHP | Analysis Time | First Release | GitHub |
 |-----------|---------|-----|---------------|---------------|--------|
 | CakePHP | 5.2.9 | `>=8.1` | 16s | 2005 | [cakephp/cakephp](https://github.com/cakephp/cakephp) |
-| CodeIgniter | 4.6.3 | `8.1+` | 50s | 2006 | [codeigniter4/CodeIgniter4](https://github.com/codeigniter4/CodeIgniter4) |
+| CodeIgniter | 4.6.3 | `8.1+` | 49s | 2006 | [codeigniter4/CodeIgniter4](https://github.com/codeigniter4/CodeIgniter4) |
 | Laminas | 3.9.x | `8.1+` | 1m 14s | 2006 | [laminas/laminas-mvc](https://github.com/laminas/laminas-mvc) |
 | Laravel | 12.40.2 | `8.2+` | 1m 13s | 2011 | [laravel/framework](https://github.com/laravel/framework) |
 | Symfony | 8.0.1-DEV | `>=8.4` | 10m 59s | 2005 | [symfony/symfony](https://github.com/symfony/symfony) |
 | Yii2 | 2.0.55-dev | `>=7.4` | 26s | 2008 | [yiisoft/yii2](https://github.com/yiisoft/yii2) |
+
+## PSR Compliance
+
+| PSR | Standard | CakePHP | CodeIgniter | Laminas | Laravel | Symfony | Yii2 |
+|-----|----------|---------|-------------|---------|---------|---------|------|
+| PSR-3 | Logger Interface | ✓ | - | - | ✓ | ✓ | - |
+| PSR-4 | Autoloading | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| PSR-6 | Cache Interface | - | - | - | - | ✓ | - |
+| PSR-11 | Container Interface | ✓ | - | ✓ | ✓ | ✓ | - |
+| PSR-13 | Link Interface | - | - | - | - | ✓ | - |
+| PSR-14 | Event Dispatcher | - | - | - | - | ✓ | - |
+| PSR-15 | HTTP Handlers | ✓ | - | - | - | - | - |
+| PSR-16 | Simple Cache | ✓ | - | - | ✓ | ✓ | - |
+| PSR-17 | HTTP Factories | ✓ | - | - | - | - | - |
+| PSR-18 | HTTP Client | ✓ | - | - | - | ✓ | - |
+| PSR-20 | Clock | - | - | - | - | ✓ | - |
+| | **Total** | **7** | **1** | **2** | **4** | **9** | **1** |
 
 ## Notes
 
@@ -66,3 +83,4 @@ Generated: 2025-11-30 16:08:50
 - Symfony: analyzed per-component using root autoloader (Psalm: 67 components, Cognitive: 66/67)
 - LOC = Lines of Code, LLOC = Logical Lines of Code
 - Complexity/LLOC = Cyclomatic complexity per logical line of code
+- PSR Compliance based on composer.json `provide` declarations (formal interface implementations)
