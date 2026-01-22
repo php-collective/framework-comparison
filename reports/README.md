@@ -1,6 +1,6 @@
 # PHP Framework Comparison Results
 
-Generated: 2026-01-22 07:40:57
+Generated: 2026-01-22 07:50:35
 
 ## Code Metrics (phploc)
 
@@ -61,18 +61,19 @@ Generated: 2026-01-22 07:40:57
 
 | PSR | Standard | CakePHP | CodeIgniter | Laminas | Laravel | Symfony | Yii2 |
 |-----|----------|---------|-------------|---------|---------|---------|------|
-| PSR-3 | Logger Interface | ✓ | - | - | ✓ | ✓ | - |
+| PSR-3 | Logger Interface | ✓ | - | ✓° | ✓ | ✓ | - |
 | PSR-4 | Autoloading | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| PSR-6 | Cache Interface | - | - | - | - | ✓ | - |
+| PSR-6 | Cache Interface | - | - | ✓° | - | ✓ | - |
+| PSR-7 | HTTP Message | - | - | ✓° | - | - | - |
 | PSR-11 | Container Interface | ✓ | - | ✓ | ✓ | ✓ | - |
 | PSR-13 | Link Interface | - | - | - | - | ✓ | - |
 | PSR-14 | Event Dispatcher | - | - | - | - | ✓ | - |
 | PSR-15 | HTTP Handlers | ✓ | - | - | - | - | - |
-| PSR-16 | Simple Cache | ✓ | - | - | ✓ | ✓ | - |
-| PSR-17 | HTTP Factories | ✓ | - | - | - | - | - |
+| PSR-16 | Simple Cache | ✓ | - | ✓° | ✓ | ✓ | - |
+| PSR-17 | HTTP Factories | ✓ | - | ✓° | - | - | - |
 | PSR-18 | HTTP Client | ✓ | - | - | - | ✓ | - |
-| PSR-20 | Clock | - | - | - | - | ✓ | - |
-| | **Total** | **7** | **1** | **2** | **4** | **9** | **1** |
+| PSR-20 | Clock | ✓* | - | - | - | ✓ | - |
+| | **Total** | **8** | **1** | **7°** | **4** | **9** | **1** |
 
 ## Notes
 
@@ -84,3 +85,4 @@ Generated: 2026-01-22 07:40:57
 - LOC = Lines of Code, LLOC = Logical Lines of Code
 - Complexity/LLOC = Cyclomatic complexity per logical line of code
 - PSR Compliance based on composer.json `provide` declarations (formal interface implementations)
+- PSR: * = via dependency (CakePHP PSR-20 via cakephp/chronos), ° = via optional package (Laminas)

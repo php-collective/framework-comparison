@@ -353,21 +353,23 @@ foreach ($frameworks as $fw) {
 
 // PSR Compliance table
 // Based on composer.json "provide" declarations (✓ = implements, - = not applicable)
+// Note: Laminas PSRs via optional packages (laminas-log, laminas-cache, laminas-diactoros)
 $md .= "\n## PSR Compliance\n\n";
 $md .= "| PSR | Standard | CakePHP | CodeIgniter | Laminas | Laravel | Symfony | Yii2 |\n";
 $md .= "|-----|----------|---------|-------------|---------|---------|---------|------|\n";
-$md .= "| PSR-3 | Logger Interface | ✓ | - | - | ✓ | ✓ | - |\n";
+$md .= "| PSR-3 | Logger Interface | ✓ | - | ✓° | ✓ | ✓ | - |\n";
 $md .= "| PSR-4 | Autoloading | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |\n";
-$md .= "| PSR-6 | Cache Interface | - | - | - | - | ✓ | - |\n";
+$md .= "| PSR-6 | Cache Interface | - | - | ✓° | - | ✓ | - |\n";
+$md .= "| PSR-7 | HTTP Message | - | - | ✓° | - | - | - |\n";
 $md .= "| PSR-11 | Container Interface | ✓ | - | ✓ | ✓ | ✓ | - |\n";
 $md .= "| PSR-13 | Link Interface | - | - | - | - | ✓ | - |\n";
 $md .= "| PSR-14 | Event Dispatcher | - | - | - | - | ✓ | - |\n";
 $md .= "| PSR-15 | HTTP Handlers | ✓ | - | - | - | - | - |\n";
-$md .= "| PSR-16 | Simple Cache | ✓ | - | - | ✓ | ✓ | - |\n";
-$md .= "| PSR-17 | HTTP Factories | ✓ | - | - | - | - | - |\n";
+$md .= "| PSR-16 | Simple Cache | ✓ | - | ✓° | ✓ | ✓ | - |\n";
+$md .= "| PSR-17 | HTTP Factories | ✓ | - | ✓° | - | - | - |\n";
 $md .= "| PSR-18 | HTTP Client | ✓ | - | - | - | ✓ | - |\n";
-$md .= "| PSR-20 | Clock | - | - | - | - | ✓ | - |\n";
-$md .= "| | **Total** | **7** | **1** | **2** | **4** | **9** | **1** |\n";
+$md .= "| PSR-20 | Clock | ✓* | - | - | - | ✓ | - |\n";
+$md .= "| | **Total** | **8** | **1** | **7°** | **4** | **9** | **1** |\n";
 
 $md .= "\n## Notes\n\n";
 $md .= "- PHPStan and Psalm run at their strictest levels\n";
@@ -378,6 +380,7 @@ $md .= "- Symfony: analyzed per-component using root autoloader (Psalm: 67 compo
 $md .= "- LOC = Lines of Code, LLOC = Logical Lines of Code\n";
 $md .= "- Complexity/LLOC = Cyclomatic complexity per logical line of code\n";
 $md .= "- PSR Compliance based on composer.json `provide` declarations (formal interface implementations)\n";
+$md .= "- PSR: * = via dependency (CakePHP PSR-20 via cakephp/chronos), ° = via optional package (Laminas)\n";
 
 file_put_contents("$reportsDir/README.md", $md);
 
